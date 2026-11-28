@@ -304,6 +304,16 @@ end of frame 7 jednynek
 zrobiony cały layout płytki, wygenerowane pliki wierceń i gerbery, przy zamówieniu przejrzałem schemat okazało się że gniazdo usb-c było o,72 mm za krawędzią płytki, poprawiłem obrys zanim płytka poszła do produkcji
 płytki zamówione, DRC 0, nowe gerbery, 
 
+## 2026-11-08
+Test na 04-can-button
+A: po RESET TEC/REC = 0
+B: bez retransmisji CAN_H odłączony: TEC +16 na każde kliknięcie, LEC 3 (ACK), przy 128 stan error passive, TEC zatrzymuje się na 128
+C: z retransmisją, przewód TX odłączony zamiast CAN_H: LEC 5 (bit0), bus-off (BO 1, TEC 248), kontroler stoi aż do RESET
+
+brak odbiorcy to błąd ACK, TEC zatrzymuje się na 128 zepsuta własna linia TX → błąd bitu → bus-off
+
+
+
 ## 2026-11-09
 
 jak będzie działał firmware węzła: 
@@ -361,10 +371,11 @@ LED: tani miernik pokazuje OL przy Vf > ok.2 V, ale dioda świeci, więc czarna 
 ## 2026-11-27
 
 Zrobiłem: druga płytka, J2, U2, R4/R5, C1/C2/C11/C12, R1, R9, D1, potem U3 i R2. Na Ć zerwana ścieżka
-Po podłączeniu do pc, dioda nie świeciła, sprawdziłem napięcie na poszczególnych pinach LDO, pin 1 - 5V, pin 2 - 0V, pin 3 - 0,4V, didoa zapalała się przy docisku sondą - zimny lut na pinie 3 więc ldo był wyłączony.
+Po podłączeniu do pc, dioda nie świeciła, sprawdziłem napięcie na poszczególnych pinach LDO, pin 1 - 5V, pin 2 - 0V, pin 3 - 0,4V, dioda zapalała się przy docisku sondą - zimny lut na pinie 3 więc ldo był wyłączony.
 Po przegrzaniu wszystkich nóżek z topnikiem na pinie 3 - 5V i dioda świeci. 
+TP1 - 5V, TP4 - 3.3V 
 
-Test diody na U3 (ESD) - pin 2 zwarty z masą,  pin 1 - z pinem 6, pin 3 z pinem 4, na wszystkich pisk - poprawnie polutowane
+Test ciągłości na U3 (ESD) - pin 2 połączony z masą,  pin 1 - z pinem 6, pin 3 z pinem 4, na wszystkich pisk - poprawnie polutowane
 
 
 
