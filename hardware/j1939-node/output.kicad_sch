@@ -1,0 +1,47 @@
+(kicad_sch
+	(version 20260306)
+	(generator "eeschema")
+	(generator_version "10.0")
+	(uuid "a1a504f9-797d-4318-bc02-e91ccaf2d988")
+	(paper "A4")
+	(title_block
+		(title "J1939 node")
+		(date "2026-12-01")
+		(rev "v0.1")
+		(company "Łukasz Jęśko")
+	)
+	(lib_symbols)
+	(hierarchical_label "VIN"
+		(shape input)
+		(at 35.56 34.29 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "65c42381-677f-400a-a76c-2c3d43285a16")
+	)
+	(hierarchical_label "GATE"
+		(shape input)
+		(at 35.56 41.91 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "7c7d231b-243f-4747-b846-b8940bc4f652")
+	)
+	(hierarchical_label "ISENSE"
+		(shape output)
+		(at 35.56 48.26 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "ac9750e7-8fd3-430b-9d30-eefbd28c2e41")
+	)
+)

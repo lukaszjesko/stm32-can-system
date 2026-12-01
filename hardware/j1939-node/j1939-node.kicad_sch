@@ -1,0 +1,730 @@
+(kicad_sch
+	(version 20260306)
+	(generator "eeschema")
+	(generator_version "10.0")
+	(uuid "42a403f3-a8a5-4796-b727-38ad46bd4390")
+	(paper "A4")
+	(title_block
+		(title "J1939 node")
+		(date "2026-12-01")
+		(rev "v0.1")
+		(company "Łukasz Jęśko")
+	)
+	(lib_symbols)
+	(junction
+		(at 83.82 40.64)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "f138963b-c04f-4f9b-b2be-efb11d81e833")
+	)
+	(junction
+		(at 243.84 73.66)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "afbdbed9-1ab2-4abd-a26b-103317bf49ec")
+	)
+	(junction
+		(at 243.84 109.22)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "5c6d4bbe-524d-40d5-a261-108b5460595e")
+	)
+	(wire
+		(pts
+			(xy 71.12 40.64) (xy 83.82 40.64)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "d28b33dd-0f15-44f8-9698-eaaee11cfd5e")
+	)
+	(wire
+		(pts
+			(xy 83.82 40.64) (xy 96.52 40.64)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "286fd1d3-1374-4f49-9ec9-b925a22e8828")
+	)
+	(wire
+		(pts
+			(xy 83.82 40.64) (xy 83.82 55.88)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "8e3fe2be-8349-4ef9-b204-4a05111ed973")
+	)
+	(wire
+		(pts
+			(xy 83.82 55.88) (xy 243.84 55.88)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "656fe9d1-4827-4619-ac05-5fa67539d935")
+	)
+	(wire
+		(pts
+			(xy 243.84 55.88) (xy 243.84 144.78)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "2aefa215-04ad-40e6-896f-8767b33cbca2")
+	)
+	(wire
+		(pts
+			(xy 236.22 73.66) (xy 243.84 73.66)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "8cfc605d-3c28-476f-a70d-5a0b13ac4861")
+	)
+	(wire
+		(pts
+			(xy 236.22 109.22) (xy 243.84 109.22)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "306585c9-9e6d-4562-ba57-0f3b149a918a")
+	)
+	(wire
+		(pts
+			(xy 236.22 144.78) (xy 243.84 144.78)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "84cc6fab-c046-4649-8777-3abee28c0582")
+	)
+	(wire
+		(pts
+			(xy 152.4 71.12) (xy 190.5 71.12)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "27ea4d0f-662e-4d14-a742-1e2811c82008")
+	)
+	(wire
+		(pts
+			(xy 152.4 76.2) (xy 190.5 76.2)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e183220c-52be-4435-adf6-fd992bde9c06")
+	)
+	(wire
+		(pts
+			(xy 152.4 106.68) (xy 190.5 106.68)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "4b0283d2-b0e4-4d67-b4f9-85152e56aa77")
+	)
+	(wire
+		(pts
+			(xy 152.4 111.76) (xy 190.5 111.76)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "8afa6da9-d80c-449f-85e6-f2e4e15899f2")
+	)
+	(wire
+		(pts
+			(xy 152.4 142.24) (xy 190.5 142.24)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "0242ab1f-6b3e-4fa9-b1fb-2b4bdbcb2b44")
+	)
+	(wire
+		(pts
+			(xy 152.4 147.32) (xy 190.5 147.32)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b8cad811-4ade-4850-8327-5c009cc8bb57")
+	)
+	(wire
+		(pts
+			(xy 71.12 106.68) (xy 106.68 106.68)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "9f0ce074-c903-43b0-8322-99521f4065aa")
+	)
+	(wire
+		(pts
+			(xy 71.12 111.76) (xy 106.68 111.76)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "bee8b4d6-353d-4751-92df-af2579cc6c50")
+	)
+	(sheet
+		(at 190.5 96.52)
+		(size 45.72 25.4)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "02ee44e8-af48-44be-81a9-4d2c06b92c11")
+		(property "Sheetname" "Output2"
+			(at 190.5 95.81 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "output.kicad_sch"
+			(at 190.5 122.67 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(pin "GATE" input
+			(at 190.5 106.68 180)
+			(uuid "f27cd7f7-abc6-409e-a3ce-de6014937b35")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "ISENSE" output
+			(at 190.5 111.76 180)
+			(uuid "98a86ee6-0fd1-40ea-a0e3-ea50ab67cbe1")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "VIN" input
+			(at 236.22 109.22 0)
+			(uuid "5da95a3b-20d8-436e-aad9-fbd44fc55200")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(instances
+			(project "j1939-node"
+				(path "/42a403f3-a8a5-4796-b727-38ad46bd4390"
+					(page "7")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 190.5 60.96)
+		(size 45.72 25.4)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "12504fc6-551f-4061-a89c-88a520eec435")
+		(property "Sheetname" "Output1"
+			(at 190.5 60.25 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "output.kicad_sch"
+			(at 190.5 87.11 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(pin "GATE" input
+			(at 190.5 71.12 180)
+			(uuid "ecabfdd2-b06f-4046-84e1-61972574f48b")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "ISENSE" output
+			(at 190.5 76.2 180)
+			(uuid "2151d96b-d054-440c-a0cc-1776e8437ca8")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "VIN" input
+			(at 236.22 73.66 0)
+			(uuid "19e812ec-bb21-4545-82cb-3393e3f95acb")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(instances
+			(project "j1939-node"
+				(path "/42a403f3-a8a5-4796-b727-38ad46bd4390"
+					(page "6")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 96.52 30.48)
+		(size 40.64 20.32)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "3742f406-2602-476b-ac80-9ffd3e257f6d")
+		(property "Sheetname" "Buck 3V3"
+			(at 96.52 29.77 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "buck.kicad_sch"
+			(at 96.52 51.55 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(pin "VIN" input
+			(at 96.52 40.64 180)
+			(uuid "9c23a81b-7695-4a20-9e7e-8af74193fbdd")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(instances
+			(project "j1939-node"
+				(path "/42a403f3-a8a5-4796-b727-38ad46bd4390"
+					(page "3")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 106.68 60.96)
+		(size 45.72 96.52)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "5ff93035-102c-4a4a-bc15-369fd72ba7b3")
+		(property "Sheetname" "MCU"
+			(at 106.68 60.25 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "mcu.kicad_sch"
+			(at 106.68 158.23 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(pin "CAN_TX" output
+			(at 106.68 106.68 180)
+			(uuid "d3349389-44bb-4202-9000-e3ec84d5accd")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "CAN_RX" input
+			(at 106.68 111.76 180)
+			(uuid "94925766-ed03-44b0-a49e-11e8b74005e0")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "GATE1" output
+			(at 152.4 71.12 0)
+			(uuid "0ab3f76e-bef0-4bd3-bce9-206f15b4e7f8")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "GATE2" output
+			(at 152.4 106.68 0)
+			(uuid "61cefeca-dd93-4d74-ac09-79eb7379bb01")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "GATE3" output
+			(at 152.4 142.24 0)
+			(uuid "8ade7025-a9d5-4383-b2ea-764631fa0741")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "ISENSE2" input
+			(at 152.4 111.76 0)
+			(uuid "cfb97b6d-b543-427e-b711-63be6d56af0d")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "ISENSE1" input
+			(at 152.4 76.2 0)
+			(uuid "df534c5f-b601-4b7f-9a86-8515e38fbb72")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "ISENSE3" input
+			(at 152.4 147.32 0)
+			(uuid "e4a4d773-2fc2-4ba0-8805-61a4bad9d7de")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(instances
+			(project "j1939-node"
+				(path "/42a403f3-a8a5-4796-b727-38ad46bd4390"
+					(page "4")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 190.5 132.08)
+		(size 45.72 25.4)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "69801a72-542d-4da6-b3ca-d5065f48e763")
+		(property "Sheetname" "Output3"
+			(at 190.5 131.37 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "output.kicad_sch"
+			(at 190.5 158.23 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(pin "GATE" input
+			(at 190.5 142.24 180)
+			(uuid "46f0eaa8-8598-4c5b-978f-870fbdb857b3")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "ISENSE" output
+			(at 190.5 147.32 180)
+			(uuid "8f020f31-6449-4a6a-b34f-3500e6af597a")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "VIN" input
+			(at 236.22 144.78 0)
+			(uuid "26c015ee-da5a-445b-b3d3-8036b7b4edab")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(instances
+			(project "j1939-node"
+				(path "/42a403f3-a8a5-4796-b727-38ad46bd4390"
+					(page "8")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 30.48 30.48)
+		(size 40.64 20.32)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "d529f5f3-c297-4024-96c7-c8c601e118c4")
+		(property "Sheetname" "Power input"
+			(at 30.48 29.77 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "power_input.kicad_sch"
+			(at 30.48 51.55 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(pin "VIN" output
+			(at 71.12 40.64 0)
+			(uuid "f1deca4d-7146-4100-9d0c-a9655a4e1c2a")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(instances
+			(project "j1939-node"
+				(path "/42a403f3-a8a5-4796-b727-38ad46bd4390"
+					(page "2")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 30.48 96.52)
+		(size 40.64 25.4)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "ff675c85-a3f7-4596-bd50-641e80a9e810")
+		(property "Sheetname" "CAN"
+			(at 30.48 95.81 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "can.kicad_sch"
+			(at 30.48 122.67 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(pin "CAN_RX" output
+			(at 71.12 111.76 0)
+			(uuid "e4521192-e85a-4a5c-849e-1bbbc3f046fb")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "CAN_TX" input
+			(at 71.12 106.68 0)
+			(uuid "24cc0e10-85d5-4352-97ab-cd1c39d6e050")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(instances
+			(project "j1939-node"
+				(path "/42a403f3-a8a5-4796-b727-38ad46bd4390"
+					(page "5")
+				)
+			)
+		)
+	)
+	(sheet_instances
+		(path "/"
+			(page "1")
+		)
+	)
+	(embedded_fonts no)
+)

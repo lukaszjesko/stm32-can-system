@@ -1,0 +1,25 @@
+(kicad_sch
+	(version 20260306)
+	(generator "eeschema")
+	(generator_version "10.0")
+	(uuid "dc9995b6-9648-42ac-b1e3-65c1353b4fc1")
+	(paper "A4")
+	(title_block
+		(title "J1939 node")
+		(date "2026-12-01")
+		(rev "v0.1")
+		(company "Łukasz Jęśko")
+	)
+	(lib_symbols)
+	(hierarchical_label "VIN"
+		(shape input)
+		(at 39.37 62.23 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "c178db04-01a7-429d-9f43-afb12fdea65a")
+	)
+)

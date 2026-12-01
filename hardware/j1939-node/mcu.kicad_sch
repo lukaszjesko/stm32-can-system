@@ -1,0 +1,102 @@
+(kicad_sch
+	(version 20260306)
+	(generator "eeschema")
+	(generator_version "10.0")
+	(uuid "35adb1c7-4fa7-41b5-a5af-874cc47616fa")
+	(paper "A4")
+	(title_block
+		(title "J1939 node")
+		(date "2026-12-01")
+		(rev "v0.1")
+		(company "Łukasz Jęśko")
+	)
+	(lib_symbols)
+	(hierarchical_label "GATE1"
+		(shape output)
+		(at 39.37 49.53 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "22972923-b9df-496a-8523-2a758761c1ca")
+	)
+	(hierarchical_label "ISENSE2"
+		(shape input)
+		(at 45.72 97.79 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "267f57e6-b460-40aa-bc4c-60c6ead77ca8")
+	)
+	(hierarchical_label "CAN_RX"
+		(shape input)
+		(at 91.44 50.8 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "7f4d3d70-2330-45cb-9664-cb0eba1945ad")
+	)
+	(hierarchical_label "CAN_TX"
+		(shape output)
+		(at 92.71 44.45 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "8b39d200-70f1-4049-9831-c30eb7308048")
+	)
+	(hierarchical_label "ISENSE3"
+		(shape input)
+		(at 45.72 106.68 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "95377fce-842e-4664-9492-bdf3f4205956")
+	)
+	(hierarchical_label "GATE2"
+		(shape output)
+		(at 39.37 55.88 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "9cce9d35-1e81-4ece-a72d-57b7897aa952")
+	)
+	(hierarchical_label "GATE3"
+		(shape output)
+		(at 39.37 62.23 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "aec80fa6-6610-48fe-80c0-ad7b55848562")
+	)
+	(hierarchical_label "ISENSE1"
+		(shape input)
+		(at 45.72 91.44 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "b684c96f-d88c-42e2-ad4b-a1f0f949bda4")
+	)
+)

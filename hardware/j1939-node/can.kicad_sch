@@ -1,0 +1,36 @@
+(kicad_sch
+	(version 20260306)
+	(generator "eeschema")
+	(generator_version "10.0")
+	(uuid "b42fe432-ecec-46d2-9d38-655b31d06117")
+	(paper "A4")
+	(title_block
+		(title "J1939 node")
+		(date "2026-12-01")
+		(rev "v0.1")
+		(company "Łukasz Jęśko")
+	)
+	(lib_symbols)
+	(hierarchical_label "CAN_TX"
+		(shape input)
+		(at 66.04 49.53 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "3f768a1d-33b8-4693-8ae3-d2bd7f02d03c")
+	)
+	(hierarchical_label "CAN_RX"
+		(shape output)
+		(at 64.77 57.15 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "699941df-6aa4-4bc1-a50a-f867b1ca0451")
+	)
+)
