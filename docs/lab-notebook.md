@@ -378,6 +378,29 @@ TP1 - 5V, TP4 - 3.3V
 Test ciągłości na U3 (ESD) - pin 2 połączony z masą,  pin 1 - z pinem 6, pin 3 z pinem 4, na wszystkich pisk - poprawnie polutowane
 
 
+## 2026-12-03
+Zrobiłem schemat blokowy węzła(power input, buck 3V3, MCU, CAN, Output x3 z jednego pliku)
+05-j1939-status napisany od zera,
+Nano wypisuje ramkę co 100ms z ID 98FF1080 i danymi 05 FF.. ostatni bajt to licznik który rośnie.
+
+ID ramki składa się z 3 części - priorytetu - pgn (parametr group noumber) - SA(source adress)
+
+Na id ramki przypada 29 bitów: bity 0 - 7 SA, 8 -25 PGN, 26 - 28 priorytet
+
+przykładowo nasze ID ramki - 0x18FF1080
+priorytet to 6 przesunięty w lewo << o 26 bitów: 
+
+6 binarnie - 110 
+przesunięcie o 26 w lewo - 26 zer= 11000000000000000000000000000
+
+w czwórkach 0001 1000 0000… = 0x18000000
+na skróty 6 x 4 = 24 = 0x18 potem 6 zer 
+
+PGN 0xFF10 przesunięty o 8 to 0x00FF1000
+SA = 0x80
+suma: 0x18000000 + 0x00FF1000 + 0x80 = 0x18FF1080. Pola nie nachodzą na siebie, więc się sklejają w kodzie | operacja or 
+
+
 
 
 
