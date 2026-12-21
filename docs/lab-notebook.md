@@ -402,6 +402,43 @@ suma: 0x18000000 + 0x00FF1000 + 0x80 = 0x18FF1080. Pola nie nachodzą na siebie,
 
 
 
+## 2026-12-21
+Pomiary:
+
+GND - 5V test diody bez pisku gnd 3.3v bez pisku - brak zwarć
+TX i RX (TP3 i TP5) - nie ma zwarcia 
+
+3V3–GND = 8,72 kohm (przed C3–C9)
+
+3V3 test diody z TP5 (BOOT0). Pisk przy wciśniętym SW1 - przycisk działa 
+dolutowane 3 boki procesora, c3-c9, kwarc dolutowany zwykłą lutownicą, na końcu złącze
+---------
+Lutownie skończone
+pomiary: 
+test ciągłości:  GND - 3V3, GND - 5V, w obu przypadkach brak pisku 
+To oznacza brak zwarcia 
+
+Czerwona dioda led się świeci po podłączeniu do portu PC
+
+Laptop widzi urządzenie ale nie może odczytać deksryptora
+
+USB nie widzi bootloadera po wciśnieciu SW1 - szukam błędu, po kolei pomiar na U3, połaczenia się zgadzają 
+USB dolny pin połaczenie z procesorem zgadza się
+
+U3 prawa górna - prawa dolna pisk - zwarcie lini D+ i D- 
+
+Nóżka 5 złącza J2 (D-) powinna piszczeć tylko z 4 nóżką procesora od dołu, piszczy też przy przyłożeniu do 3 (34, D+) - potwierdzonie zwarcia D- i D+ 
+Luty procesora poprawione topnikiem nadmiar cyny zebrany plecionką, nadal zwarcie
+
+Podczas oglądania pod mikroskopem płytki zauważyłem odrobinę cyny pomiędzy nóżkami J2 - pin 5 i 6 mogą być połączone
+
+Zebrałem plecionką całą cynę i poprawiłem luty, ponowne pomiary - brak zwarcia 
+
+Podłaczam ponownie adapter do PC - 
+16:12:55: Windows widzi „DFU in FS Mode” (VID 0483, PID DF11). To fabryczny bootloader mojego STM32
+
+
+
 
 
 
