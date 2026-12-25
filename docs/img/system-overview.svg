@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420" font-family="Helvetica, Arial, sans-serif" font-size="16" text-anchor="middle">
+  <title>System overview</title>
+  <!-- Colours show the state of each part. To update a part, change its class: next, design or done. -->
+  <style>
+    rect, line, path { stroke-width: 1.5; fill: none }
+    .done   rect { fill: #d5e8d4; stroke: #82b366 }
+    .design rect { fill: #ffe6cc; stroke: #d79b00 }
+    .next   rect { fill: #f5f5f5; stroke: #666666 }
+    .frame { fill: none !important; stroke-dasharray: 7 5 }
+    .wire { stroke: #000 }
+    .canh { stroke: #d6a800; stroke-width: 3 }
+    .canl { stroke: #3a9a3a; stroke-width: 3 }
+    .r { fill: #fff; stroke: #000 }
+    .b { font-weight: bold }
+  </style>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" style="fill:#000"/></marker>
+  </defs>
+  <rect width="1200" height="420" style="fill:#fff"/>
+
+  <g class="next">
+    <rect x="20" y="50" width="170" height="94"/>
+    <text class="b" x="105" y="80">Linux laptop</text>
+    <text x="105" y="104">SocketCAN</text>
+    <text x="105" y="126">Python, DBC</text>
+  </g>
+
+  <line class="wire" x1="190" y1="97" x2="290" y2="97" marker-start="url(#a)" marker-end="url(#a)"/>
+  <text x="240" y="87">USB</text>
+
+  <g class="done">
+    <rect x="290" y="50" width="180" height="94"/>
+    <text class="b" x="380" y="80">USB-CAN adapter</text>
+    <text x="380" y="104">STM32G431</text>
+    <text x="380" y="126">SN65HVD230</text>
+  </g>
+
+  <g class="design">
+    <rect class="frame" x="530" y="18" width="530" height="150"/>
+    <text class="b" x="795" y="42">J1939 node</text>
+    <rect x="546" y="58" width="110" height="94"/>
+    <text class="b" x="601" y="84">Input</text>
+    <text x="601" y="108">9-32 V</text>
+    <text x="601" y="130">protection</text>
+    <rect x="680" y="58" width="100" height="94"/>
+    <text class="b" x="730" y="84">Buck</text>
+    <text x="730" y="108">LMR51606</text>
+    <text x="730" y="130">3.3 V</text>
+    <rect x="804" y="58" width="100" height="94"/>
+    <text class="b" x="854" y="84">STM32G4</text>
+    <text x="854" y="108">FreeRTOS</text>
+    <text x="854" y="130">J1939</text>
+    <rect x="928" y="58" width="116" height="94"/>
+    <text class="b" x="986" y="84">3 outputs</text>
+    <text x="986" y="108">2 A each,</text>
+    <text x="986" y="130">current sense</text>
+  </g>
+  <line class="wire" x1="656" y1="105" x2="680" y2="105" marker-end="url(#a)"/>
+  <line class="wire" x1="780" y1="105" x2="804" y2="105" marker-end="url(#a)"/>
+  <line class="wire" x1="904" y1="105" x2="928" y2="105" marker-start="url(#a)" marker-end="url(#a)"/>
+  <line class="wire" x1="1044" y1="105" x2="1090" y2="105" marker-end="url(#a)"/>
+  <g class="next">
+    <rect x="1090" y="68" width="94" height="74"/>
+    <text x="1137" y="101">24 V motor,</text>
+    <text x="1137" y="123">lamp</text>
+  </g>
+
+  <!-- CAN bus: yellow CAN_H, green CAN_L, 120 ohm at both ends -->
+  <line class="canh" x1="250" y1="226" x2="1130" y2="226"/>
+  <line class="canl" x1="250" y1="242" x2="1130" y2="242"/>
+  <path class="canh" d="M372 144 V226 M846 152 V226 M462 226 V312 M742 226 V312"/>
+  <path class="canl" d="M388 144 V242 M862 152 V242 M478 242 V312 M758 242 V312"/>
+  <rect class="r" x="242" y="218" width="16" height="32"/>
+  <rect class="r" x="1122" y="218" width="16" height="32"/>
+  <text x="210" y="240">120 &#937;</text>
+  <text x="1168" y="240">120 &#937;</text>
+  <text x="616" y="214">CAN bus, 250 kbit/s</text>
+
+  <g class="done">
+    <rect x="370" y="312" width="200" height="70"/>
+    <text class="b" x="470" y="341">NUCLEO-G431RB</text>
+    <text x="470" y="365">J1939 status, 10 Hz</text>
+    <rect x="630" y="312" width="240" height="70"/>
+    <text class="b" x="750" y="341">Arduino Nano + MCP2515</text>
+    <text x="750" y="365">second node</text>
+  </g>
+
+  <g text-anchor="start">
+    <g class="done"><rect x="20" y="300" width="20" height="20"/></g><text x="50" y="316">built</text>
+    <g class="design"><rect x="20" y="332" width="20" height="20"/></g><text x="50" y="348">in design</text>
+    <g class="next"><rect x="20" y="364" width="20" height="20"/></g><text x="50" y="380">next</text>
+  </g>
+</svg>

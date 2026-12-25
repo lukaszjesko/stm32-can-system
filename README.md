@@ -1,114 +1,141 @@
-# stm32-can-system
+# STM32 CAN system
 
-I'm a second-year microelectronics student at Poznań University of Technology.
-In this project I'm learning the CAN bus and designing my first SMD board.
+![My USB-CAN adapter in KiCad, as a bare PCB and after soldering](docs/img/usb-can-adapter-stages.jpg)
 
-The goal is a small CAN system with three parts:
+I'm Łukasz, a second-year microelectronics student at Poznań University of Technology.
+I'm building a small CAN system: a USB-CAN adapter, a J1939 node that switches 24 V loads,
+and Linux tools to control it. I design the boards in KiCad, solder and measure them myself,
+and write the firmware in C.
 
-1. A USB-CAN adapter: my own board with an STM32G431. A Linux laptop sees it as `can0`.
-2. A J1939 node: a board with three power outputs, current measurement and its own buck converter.
-3. A Python script on Linux that reads the node's status and switches its outputs through the adapter.
+The end goal: I type one command on a laptop, a 24 V motor on the other end of the bus starts,
+and its current comes back ten times a second.
 
-Right now I'm working on the adapter.
+![Block diagram: laptop, USB-CAN adapter, CAN bus with two test nodes, J1939 node with three outputs](docs/img/system-overview.svg)
 
-## What works
+Where it stands now:
 
-- NUCLEO-G431RB bring-up: LED, `printf` over UART, breakpoints in the debugger
-  ([firmware/01-blinky](firmware/01-blinky))
-- CAN in loopback mode at 250 kbit/s: the STM32 sends frame `0x123` with 8 data bytes
-  and receives it back inside the chip ([firmware/02-can-loopback](firmware/02-can-loopback))
-- Two CAN nodes on a real bus at 250 kbit/s: the Nucleo with an SN65HVD230 transceiver
-  ([firmware/03-can-two-nodes](firmware/03-can-two-nodes)) and an Arduino Nano with an
-  MCP2515 module ([firmware/nano-can](firmware/nano-can)). Each node sends one frame per
-  second and the Nucleo prints the frames it gets from the Nano.
-- A button on the Nucleo switches an LED on the Nano over CAN, and the Nucleo prints its
-  CAN error counters after each frame ([bench test](#bench-test-button--can--led))
+- The USB-CAN adapter is designed, soldered and measured. It shows up over USB in bootloader mode,
+  so firmware is next.
+- CAN works on a real bus at 250 kbit/s, with a J1939 status frame going out every 100 ms.
+- The J1939 node has its requirements, power budget and first schematics.
 
-Both frames captured on the Nucleo's CAN RX pin (PB8) with a cheap 8-channel logic
-analyzer at 4 MHz and decoded in PulseView. One bit takes 4 µs, which is 250 kbit/s.
+## USB-CAN adapter
 
-Frame `0x200` from the Nano:
+![Assembled adapter with the main parts labelled](docs/img/usb-can-adapter-labeled.jpg)
+
+My first SMD board: 49.5 × 25 mm, 2 layers, 42 parts. I soldered all of it by hand, including
+the STM32G431 in LQFP-48 with a 0.5 mm pitch.
+
+A few decisions behind it:
+
+- USB takes PA11 and PA12, so CAN RX has to go on PB8, and that pin is also BOOT0. A transceiver
+  holds RX high when the bus is idle, so after a reset the chip could start its bootloader instead
+  of my program. Here the transceiver gets power only when the firmware turns it on, and a pull-down
+  keeps BOOT0 low.
+- CAN needs an accurate clock. The internal oscillator can be about 1% off, so I added a 24 MHz crystal.
+- USB and CAN both have ESD protection next to the connector.
+- It uses the same pins as the open-source CANable 2.0, which was my reference. That way I can check
+  the hardware with firmware that is known to work before I blame my own code.
+- All passives are 0805 and every supply has a test pad, because I knew I would be the one debugging it.
+
+Files: [schematic](docs/img/usb-can-adapter-schematic.png),
+[KiCad project and Gerbers](hardware/usb-can-adapter),
+[requirements](docs/adapter-requirements.md).
+
+### Bring-up
+
+| Check | Expected | Measured |
+|---|---|---|
+| USB supply | 5 V | 5 V |
+| LDO output | 3.3 V | 3.3 V |
+| BOOT0 pull-down | 10 kΩ | 9.97 kΩ |
+| CAN_H to CAN_L with the termination jumper on | 120 Ω | 120.4 Ω |
+| USB with the BOOT0 button held | DFU device | `DFU in FS Mode` (0483:DF11) |
+
+<img src="docs/img/usb-pins-microscope.jpg" align="right" width="300" alt="USB pins of the STM32 under a microscope">
+
+USB didn't work on the first try. Windows noticed the board but couldn't read its descriptor.
+The supply was fine, so I checked the data lines with a multimeter and found D+ and D- shorted.
+I cleaned up the pins of the microcontroller and the short was still there. Under the microscope
+I finally saw a bit of solder between two pins of the USB-C connector. I removed it with wick,
+plugged the board in again and the bootloader showed up.
+
+Earlier the 3.3 V rail was dead. The power LED came on only when I pressed on the LDO with a probe.
+Its enable pin had 0.4 V instead of 5 V, which turned out to be a cold joint.
+
+<br clear="right">
+
+## CAN firmware
+
+It runs on a NUCLEO-G431RB, which has the same microcontroller as the adapter in a bigger package,
+with an SN65HVD230 transceiver. The second node is an Arduino Nano with an MCP2515 module.
+
+| Project | What it does |
+|---|---|
+| [01-blinky](firmware/01-blinky) | LED, `printf` over UART, debugger |
+| [02-can-loopback](firmware/02-can-loopback) | sends a CAN frame and receives it back inside the chip |
+| [03-can-two-nodes](firmware/03-can-two-nodes) | first frames between two nodes on a real bus |
+| [04-can-button](firmware/04-can-button) | a button on one node switches an LED on the other, prints the CAN error counters |
+| [05-j1939-status](firmware/05-j1939-status) | J1939 status frame with a 29-bit ID every 100 ms |
+| [nano-can](firmware/nano-can) | the Arduino side |
+
+One bit takes 4 µs: 170 MHz / 17 gives 100 ns steps, 40 steps per bit, sampled at 87.5%.
+This is a frame from the Nano, captured on the STM32's CAN RX pin:
 
 ![CAN frame 0x200 with 8 data bytes decoded in PulseView](docs/img/can-frame-0x200.png)
 
-Frame `0x123` from the Nucleo:
+And this is `04-can-button` on the bench:
 
-![CAN frame 0x123 with 8 data bytes decoded in PulseView](docs/img/can-frame-0x123.png)
+<img src="docs/img/can-button-demo.gif" width="500" alt="Pressing the button on the Nucleo turns on the LED on the Nano">
 
-### Bench test: button → CAN → LED
+The J1939 frame has the ID `0x18FF1080`: priority 6, PGN 0xFF10, source address 0x80.
+Its last byte is a counter, so a lost frame is easy to spot.
 
-Two nodes on one CAN bus at 250 kbit/s, on a breadboard: a NUCLEO-G431RB with an
-SN65HVD230 transceiver and an Arduino Nano with an MCP2515 module. When I press or
-release the user button on the Nucleo, it sends frame `0x300` with one data byte
-(the button state). The Nano receives it and turns its LED on or off.
+I also broke the bus on purpose to see what the CAN controller does:
 
-![Button on the Nucleo switches the LED on the Nano](docs/img/can-button-demo.gif)
-
-After each frame the Nucleo reads the CAN error counters and prints them over UART:
-
-```
-state 1
-TEC: 0 REC: 0, last error: 0, error passive: 0, bus off: 0
-state 0
-TEC: 0 REC: 0, last error: 0, error passive: 0, bus off: 0
-```
-
-TEC and REC are the transmit and receive error counters. They stay at 0, so every
-frame got through without errors.
-
-Code: [firmware/04-can-button](firmware/04-can-button), [firmware/nano-can](firmware/nano-can).
-
-## USB-CAN adapter: bare PCB arrived
-
-The adapter schematic and 2-layer layout are done in KiCad
-([hardware/usb-can-adapter](hardware/usb-can-adapter)). I used the open-source
-CANable 2.0 as a reference. The bare PCBs from JLCPCB have arrived. The parts from
-LCSC are still on the way.
-
-| KiCad 3D render | Bare PCB from JLCPCB |
+| Disconnected | Result |
 |---|---|
-| ![USB-CAN adapter, KiCad 3D render](docs/img/usb-can-adapter-3d.png) | ![USB-CAN adapter, bare PCB](docs/img/usb-can-adapter-bare-pcb.jpg) |
+| CAN_H, so nobody acknowledges the frames | the transmit error counter goes up by 8 with every failed frame and stops at 128 (error passive) |
+| TX wire to my own transceiver | bit errors, then bus-off, and the node is silent until a reset |
 
-![USB-CAN adapter schematic in KiCad](docs/img/usb-can-adapter-schematic.png)
+The second case is why the J1939 node has to recover from bus-off by itself.
 
-## What I learned so far
+## J1939 node (in design)
 
-- STM32CubeIDE 2.x no longer includes CubeMX. You set up the chip in CubeMX and import
-  the project into the IDE.
-- The CAN controller in the STM32G4 has only 3 slots in its transmit queue. Sending in
-  a loop without a delay fills it right away.
-- On this chip the CAN RX pin (PB8) is also BOOT0. A transceiver keeps RX high, so after
-  a reset the chip may start its bootloader instead of my program. The fix is in the
-  option bytes (nSWBOOT0 = 0, nBOOT0 = 1). My Nucleo already came set this way, and on
-  the adapter I'll set them over SWD.
-- A CAN bus needs a 120 Ω resistor at each end. Between CANH and CANL you should measure
-  about 60 Ω with the power off. I measured 59 Ω. Before that I got 0 Ω because the
-  jumper was on the wrong header and shorted the two lines.
-- The PulseView CAN decoder starts at 1 Mbit/s. At the wrong bitrate it shows nonsense
-  IDs. Measuring one bit time (4 µs) told me what to set.
-- PulseView on my Windows 11 laptop could not open the logic analyzer
-  (`LIBUSB_ERROR_NOT_SUPPORTED`, with both WinUSB and libusbK drivers). It works in a
-  Linux VM in VirtualBox with USB passthrough.
-- I tested CAN errors on purpose. With CAN_H unplugged nobody acknowledges the frame
-  (ACK error): TEC goes up by 8 per frame and stops at 128 (error passive). With my own
-  TX wire unplugged the node reads back a different bit than it sent (bit error) and
-  goes bus-off. It stays off until a reset, so the J1939 node will need bus-off recovery.
-- KiCad 10 keeps a local history folder with its own git repository inside. I added it
-  to `.gitignore`.
+The second board is an output module for 12 V and 24 V vehicles:
 
-## Next steps
+- 9-32 V input with a fuse, reverse polarity protection and a TVS diode
+- my own buck converter to 3.3 V, and I want to measure its ripple and efficiency
+- three MOSFET outputs, 2 A each, that switch off above 2.5 A
+- current measurement on every output with the op-amps inside the STM32G4
+- J1939 with address claim, commands from the bus and a status frame at 10 Hz
+- FreeRTOS, watchdog, 4-layer PCB
 
-- [x] Two nodes on a real bus, frames decoded in PulseView
-- [x] Adapter: finish the schematic and layout, order the PCB
-- [ ] Adapter: solder it and get `can0` working on Linux
-- [ ] J1939 node: buck converter design, 4-layer PCB, measurements
-- [ ] Python script with `python-can` and `cantools`
+So far I have the [requirements](docs/node-requirements.md) with a test for each one,
+the [3.3 V power budget](docs/node-power-design.md), and the block diagram and input protection
+in [KiCad](hardware/j1939-node). For the converter I chose the TI LMR51606. It takes up to 65 V, which
+leaves room for the voltage spikes in a 24 V vehicle, and I can solder its SOT-23-6 package by hand.
 
-## Building the firmware
+## Plan
 
-Open a folder from `firmware/` in STM32CubeIDE (File → STM32 Project Create/Import),
-build it and run it on a NUCLEO-G431RB. The serial output goes to the ST-LINK COM port
-at 115200 8N1.
+- [x] Two CAN nodes on a real bus, frames checked with a logic analyzer
+- [x] J1939 status frame from the STM32
+- [x] Adapter: schematic, PCB, soldering, USB bootloader
+- [ ] Adapter: CANable firmware, `can0` on Linux, frames from the Nucleo in `candump`
+- [ ] Python on Linux with `python-can`, `cantools` and my own DBC file
+- [ ] Firmware: GPIO through registers, interrupts, a tested ring buffer for CAN frames, UART with DMA
+- [ ] Node: buck converter, 4-layer PCB, assembly, efficiency and ripple measurements
+- [ ] Node firmware: FreeRTOS, address claim, current limit, bus-off recovery
+- [ ] Demo: a command on the laptop starts a 24 V motor and its current comes back over CAN
 
-I write short notes after each session in [docs/lab-notebook.md](docs/lab-notebook.md)
-(in Polish).
+## What is where
+
+- `firmware/` has STM32CubeIDE projects, one folder per step
+- `hardware/` has the KiCad projects, Gerbers and an interactive BOM
+- `docs/` has requirements, calculations, photos and my [lab notebook](docs/lab-notebook.md) (in Polish)
+- `tools/` is for the DBC file and Python scripts
+
+To run the firmware, open a folder from `firmware/` in STM32CubeIDE (File → STM32 Project Create/Import),
+build it and flash a NUCLEO-G431RB. Serial output is on the ST-LINK COM port at 115200 8N1.
+
+I use KiCad 10, STM32CubeMX, STM32CubeIDE, Arduino IDE and PulseView.
