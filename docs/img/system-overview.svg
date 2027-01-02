@@ -18,11 +18,11 @@
   </defs>
   <rect width="1200" height="420" style="fill:#fff"/>
 
-  <g class="next">
+  <g class="done">
     <rect x="20" y="50" width="170" height="94"/>
     <text class="b" x="105" y="80">Linux laptop</text>
     <text x="105" y="104">SocketCAN</text>
-    <text x="105" y="126">Python, DBC</text>
+    <text x="105" y="126">can0, candump</text>
   </g>
 
   <line class="wire" x1="190" y1="97" x2="290" y2="97" marker-start="url(#a)" marker-end="url(#a)"/>
