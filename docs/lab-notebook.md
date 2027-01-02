@@ -437,6 +437,47 @@ Zebrałem plecionką całą cynę i poprawiłem luty, ponowne pomiary - brak zwa
 Podłaczam ponownie adapter do PC - 
 16:12:55: Windows widzi „DFU in FS Mode” (VID 0483, PID DF11). To fabryczny bootloader mojego STM32
 
+## 2027-01-01
+Utworzona maszyna wirtualna w virtualbox - Ubuntu
+podłączony adapter po wpisaniu komendy lsusb wyświetla się jako ID 0483:df11 - to oznacza producenta ST a df11 to tryb dfu
+
+wgrywam do adaptera firmware: make buduje plik .bin make flash wgrywa do adaptera i zapisuje się do adresu 0x08000000 bo to początek flash w STM32 
+po wgrania bez sw1, lsusb pokazuje 16d0:117e, to CANable2, mój program nie bootloader
+
+sprawdzam który port jest do adaptera:
+ls /dev/ttyACM*
+na samym początku pokazało ACM2, 
+sudo slcand -o -c -s5 /dev/ttyACM2 can0 stowrzyłem interfejs, open, close żeby wyczyścić stary stan ustawiłem na port 2 
+
+sudo ip link set can0 up 
+-aktywowałem interfejs can0 
+potem chciałem podejrzeć czy widać ramki na magistrali jako can0 
+
+nic mi się nie wyświetlało, potem wpisałem ponownie ale po odłączeniu i ponownym wpisywaniu w terminalu wnie wpisałem -s5 więc adapter został na 125 kbit/s
+a nucleo nadaje na 250 więc nic się nie wyświetlało
+
+sprawdzłem po kolei zasilanie transceivera, tp6 miał 1.56 zamiast 3.3V,  
+pc13 i dawało 3,29 V, (zmierzone) na lewym końcu rezystora r8
+usterka musiała być dalej sprawdziłem tranzystor q2, na nóżce było napięcie 2,67 V a powinna być tam masa 0V, więc najpewniej był to zimny lut, poprawiłem topnikiem i cyną pin 2 Q2, po ponownym podłączeniu na multimetrze zobaczyłem 0V. 
+
+po naprawie q2 dalej była cisza, więc zrobiłem ten sam test na windowsie, czyli winny nie był linuks tylko płyutka adaptera 
+
+potem adapter adawał sam do siebie, tp5 spadało z 3v  do około 0,8 v więc transceiver dostawał sygnał, ale na liniach między can h a can l było prawie 0 V. więc sygnał prawie nie wychodził na linie
+na rezystorze między liniami nie było sygnału, więc coś ginęło miedzy U4 a liniami, zmierzyłem nóżkę can_L i ścieżke do której miała być przylutowanna i były różne napięcia, okazało to się być zimum lutem, poprawiłem
+
+ponownie podłaczyłem, o 23:05 candump can0 pokazał ramki 18FF1080 z Nucleo, 22 z rzedu bez żadnej zgubionej
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
